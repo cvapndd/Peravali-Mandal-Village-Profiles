@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peravali Mandal — Village Profile (2024-25) Portal</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1a2337;
+      --border: #2a3652;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 72px;
+    }
+    header {
+      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.2px;
+    }
+    .brand p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: #24304a; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--accent); border-color: var(--accent); color: #052e16; }
+    .btn-success:hover { filter: brightness(1.08); }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .container {
+      max-width: 1120px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .status-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--warning);
+      box-shadow: 0 0 8px var(--warning);
+      flex-shrink: 0;
+    }
+    .dot.connected {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #60a5fa;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--text);
+      padding: 9px 11px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+    th {
+      background: var(--surface-2);
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    td input, td select {
+      padding: 7px 9px;
+      font-size: 0.88rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+    .modal h2 { font-size: 1.15rem; margin-bottom: 10px; color: #fff; }
+    .modal p, .modal li { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 8px; }
+    .modal ol { padding-left: 20px; margin-bottom: 14px; }
+    pre {
+      background: #070a12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.78rem;
+      color: #a5f3fc;
+      overflow-x: auto;
+      max-height: 240px;
+      margin: 10px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 74px;
+      right: 20px;
+      background: #1e293b;
+      border-left: 4px solid var(--accent);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      font-size: 0.9rem;
+      display: none;
+      z-index: 200;
+      max-width: 400px;
+    }
+    .toast.error { border-left-color: var(--danger); }
+    .toast.show { display: block; }
+
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(19, 26, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+    }
+    @media (max-width: 640px) {
+      .sticky-footer { flex-direction: column; gap: 8px; padding: 10px 14px; }
+      header { padding: 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Peravali Mandal — Village Profile (2024-25)</h1>
+    <p>Direct Google Sheets Data Collection Portal (All 15 Gram Panchayats)</p>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="btn" onclick="openSetupModal()">⚙️ Connect Google Sheet</button>
+    <button type="button" class="btn" onclick="exportBackupCSV()">📥 Download CSV Backup</button>
+    <button type="button" class="btn btn-danger" onclick="resetForm()">↺ Clear Form</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="status-bar">
+    <div class="status-indicator">
+      <span id="connDot" class="dot"></span>
+      <span id="connText">Google Sheet Web App URL not configured yet. Click <strong>Connect Google Sheet</strong> to link your spreadsheet.</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <button type="button" class="btn" id="testConnBtn" onclick="testConnection()" style="padding:5px 10px; font-size:0.8rem;">🔌 Test Connection</button>
+      <span id="draftStatus" style="font-size:0.82rem; color:var(--muted);">Auto-draft saved locally</span>
+    </div>
+  </div>
+
+  <form id="villageForm" onsubmit="submitToGoogleSheets(event)">
+
+    <!-- 1. Basic Village Details -->
+    <div class="card">
+      <div class="card-title">1. Village Identification & Overview</div>
+      <div class="grid grid-4">
+        <div class="field">
+          <label for="villageName">Name of the Village *</label>
+          <select id="villageName" name="villageName" required onchange="onVillageChange()">
+            <option value="">-- Select Village --</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="villageSecretariats">No. of Village Secretariats *</label>
+          <input type="number" id="villageSecretariats" name="villageSecretariats" min="1" required />
+        </div>
+        <div class="field">
+          <label for="geoArea">Geographical Area (Sq. KMs)</label>
+          <input type="number" step="0.01" id="geoArea" name="geoArea" placeholder="e.g., 8.45" />
+        </div>
+        <div class="field">
+          <label for="households2011">Households (2011) – Rural</label>
+          <input type="number" id="households2011" name="households2011" placeholder="e.g., 1450" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Population & Social Category -->
+    <div class="card">
+      <div class="card-title">2. Population & Social Category Breakdown</div>
+      <div class="grid">
+        <div class="field">
+          <label for="popTotal">Total Population (Auto-calculated or Manual)</label>
+          <input type="number" id="popTotal" name="popTotal" placeholder="Total" />
+        </div>
+        <div class="field">
+          <label for="popMale">Male</label>
+          <input type="number" id="popMale" name="popMale" oninput="calcPopTotal()" />
+        </div>
+        <div class="field">
+          <label for="popFemale">Female</label>
+          <input type="number" id="popFemale" name="popFemale" oninput="calcPopTotal()" />
+        </div>
+      </div>
+      <div class="grid grid-4" style="margin-top:14px;">
+        <div class="field">
+          <label for="popSC">SC Population</label>
+          <input type="number" id="popSC" name="popSC" />
+        </div>
+        <div class="field">
+          <label for="popST">ST Population</label>
+          <input type="number" id="popST" name="popST" />
+        </div>
+        <div class="field">
+          <label for="popBC">BC Population</label>
+          <input type="number" id="popBC" name="popBC" />
+        </div>
+        <div class="field">
+          <label for="popOC">OC Population</label>
+          <input type="number" id="popOC" name="popOC" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Farmers, FPOs & Irrigation -->
+    <div class="card">
+      <div class="card-title">3. Farmers, FPOs & Irrigation Infrastructure</div>
+      <div class="grid">
+        <div class="field">
+          <label for="numFarmers">No. of Farmers</label>
+          <input type="number" id="numFarmers" name="numFarmers" />
+        </div>
+        <div class="field">
+          <label for="fpos">FPOs (No.)</label>
+          <input type="number" id="fpos" name="fpos" />
+        </div>
+        <div class="field">
+          <label for="fpoMembers">Existing Members (No.)</label>
+          <input type="number" id="fpoMembers" name="fpoMembers" />
+        </div>
+      </div>
+      <div class="grid grid-2" style="margin-top:14px;">
+        <div class="field">
+          <label for="annadataBeneficiaries">Annadata Sukhibhava Beneficiaries (No.)</label>
+          <input type="number" id="annadataBeneficiaries" name="annadataBeneficiaries" />
+        </div>
+        <div class="field">
+          <label for="annadataValue">Value of Benefit (Rs.)</label>
+          <input type="number" step="0.01" id="annadataValue" name="annadataValue" />
+        </div>
+      </div>
+      <div class="grid" style="margin-top:14px;">
+        <div class="field">
+          <label for="liftIrrigation">Lift Irrigation Projects (No.)</label>
+          <input type="number" id="liftIrrigation" name="liftIrrigation" />
+        </div>
+        <div class="field">
+          <label for="tubeWells">No. of Tube Wells</label>
+          <input type="number" id="tubeWells" name="tubeWells" />
+        </div>
+        <div class="field">
+          <label for="dugWells">No. of Dug Wells</label>
+          <input type="number" id="dugWells" name="dugWells" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Cultivable Area & Major Crops -->
+    <div class="card">
+      <div class="card-title">4. Land Use & List of Major Crops (2024-25)</div>
+      <div class="grid">
+        <div class="field">
+          <label for="cultivableArea">Cultivable Area Available (ha.)</label>
+          <input type="number" step="0.01" id="cultivableArea" name="cultivableArea" />
+        </div>
+        <div class="field">
+          <label for="operatedArea">Total Area Operated during 2024-25 (ha.)</label>
+          <input type="number" step="0.01" id="operatedArea" name="operatedArea" />
+        </div>
+        <div class="field">
+          <label for="majorCropsSummary">List of Major Crops (Summary)</label>
+          <input type="text" id="majorCropsSummary" name="majorCropsSummary" placeholder="e.g., Paddy, Sugarcane, Banana, Maize" />
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:60px;">S.No.</th>
+              <th>Name of the Crop</th>
+              <th>Area Cultivated (ha.)</th>
+              <th>Production (tonnes/Qtl.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><input type="text" name="crop1_name" placeholder="Crop 1" /></td>
+              <td><input type="number" step="0.01" name="crop1_area" /></td>
+              <td><input type="text" name="crop1_prod" /></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><input type="text" name="crop2_name" placeholder="Crop 2" /></td>
+              <td><input type="number" step="0.01" name="crop2_area" /></td>
+              <td><input type="text" name="crop2_prod" /></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><input type="text" name="crop3_name" placeholder="Crop 3" /></td>
+              <td><input type="number" step="0.01" name="crop3_area" /></td>
+              <td><input type="text" name="crop3_prod" /></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><input type="text" name="crop4_name" placeholder="Crop 4" /></td>
+              <td><input type="number" step="0.01" name="crop4_area" /></td>
+              <td><input type="text" name="crop4_prod" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 5. Health Centres -->
+    <div class="card">
+      <div class="card-title">5. Health Centres & Staff Availability</div>
+      <div class="grid">
+        <div class="field">
+          <label for="healthCentres">Health Centres Availability (PHC / Sub-Centre / VHC)</label>
+          <input type="text" id="healthCentres" name="healthCentres" placeholder="e.g., 1 Village Health Clinic" />
+        </div>
+        <div class="field">
+          <label for="numANMs">No. of ANMs</label>
+          <input type="number" id="numANMs" name="numANMs" />
+        </div>
+        <div class="field">
+          <label for="numAsha">No. of Asha Workers</label>
+          <input type="number" id="numAsha" name="numAsha" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Electricity Connections -->
+    <div class="card">
+      <div class="card-title">6. Electricity Connections (No.)</div>
+      <div class="grid grid-4">
+        <div class="field">
+          <label for="elecAgri">Agriculture</label>
+          <input type="number" id="elecAgri" name="elecAgri" />
+        </div>
+        <div class="field">
+          <label for="elecDomestic">Domestic</label>
+          <input type="number" id="elecDomestic" name="elecDomestic" />
+        </div>
+        <div class="field">
+          <label for="elecIndustrial">Industrial</label>
+          <input type="number" id="elecIndustrial" name="elecIndustrial" />
+        </div>
+        <div class="field">
+          <label for="elecCommercial">Commercial</label>
+          <input type="number" id="elecCommercial" name="elecCommercial" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Total BPL Cards -->
+    <div class="card">
+      <div class="card-title">7. Total BPL Cards</div>
+      <div class="grid grid-4">
+        <div class="field">
+          <label for="bplWhite">White</label>
+          <input type="number" id="bplWhite" name="bplWhite" />
+        </div>
+        <div class="field">
+          <label for="bplAAY">AAY</label>
+          <input type="number" id="bplAAY" name="bplAAY" />
+        </div>
+        <div class="field">
+          <label for="bplAnnapurna">Annapurna</label>
+          <input type="number" id="bplAnnapurna" name="bplAnnapurna" />
+        </div>
+        <div class="field">
+          <label for="bplOthers">Others</label>
+          <input type="number" id="bplOthers" name="bplOthers" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. LPG Gas Connections -->
+    <div class="card">
+      <div class="card-title">8. LPG Gas Connections (No.)</div>
+      <div class="grid grid-4">
+        <div class="field">
+          <label for="lpgDeepam">Deepam</label>
+          <input type="number" id="lpgDeepam" name="lpgDeepam" />
+        </div>
+        <div class="field">
+          <label for="lpgUjwala">Ujwala</label>
+          <input type="number" id="lpgUjwala" name="lpgUjwala" />
+        </div>
+        <div class="field">
+          <label for="lpgCSR">CSR</label>
+          <input type="number" id="lpgCSR" name="lpgCSR" />
+        </div>
+        <div class="field">
+          <label for="lpgGeneral">General</label>
+          <input type="number" id="lpgGeneral" name="lpgGeneral" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. Livestock Population -->
+    <div class="card">
+      <div class="card-title">9. Livestock Population (No.)</div>
+      <div class="grid grid-4">
+        <div class="field">
+          <label for="liveCattle">Cattle</label>
+          <input type="number" id="liveCattle" name="liveCattle" />
+        </div>
+        <div class="field">
+          <label for="liveSheepGoat">Sheep & Goat</label>
+          <input type="number" id="liveSheepGoat" name="liveSheepGoat" />
+        </div>
+        <div class="field">
+          <label for="livePoultry">Poultry</label>
+          <input type="number" id="livePoultry" name="livePoultry" />
+        </div>
+        <div class="field">
+          <label for="liveOthers">Others</label>
+          <input type="number" id="liveOthers" name="liveOthers" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. SHGs & Community Institutions -->
+    <div class="card">
+      <div class="card-title">10. Self Help Groups (SHGs) & Institutions</div>
+      <div class="grid">
+        <div class="field">
+          <label for="shgs">SHGs (No.)</label>
+          <input type="number" id="shgs" name="shgs" />
+        </div>
+        <div class="field">
+          <label for="villageOrgs">Village Organizations (VOs)</label>
+          <input type="number" id="villageOrgs" name="villageOrgs" />
+        </div>
+        <div class="field">
+          <label for="shgExistingMembers">Existing Members</label>
+          <input type="number" id="shgExistingMembers" name="shgExistingMembers" />
+        </div>
+        <div class="field">
+          <label for="totalExistingMembers">Total Existing Members</label>
+          <input type="number" id="totalExistingMembers" name="totalExistingMembers" />
+        </div>
+        <div class="field">
+          <label for="totalPwdShgs">Total PWD SHGs</label>
+          <input type="number" id="totalPwdShgs" name="totalPwdShgs" />
+        </div>
+      </div>
+      <div class="grid grid-4" style="margin-top:14px;">
+        <div class="field">
+          <label for="anganwadi">Anganwadi Centers</label>
+          <input type="number" id="anganwadi" name="anganwadi" />
+        </div>
+        <div class="field">
+          <label for="welfareHostels">Welfare Hostels (BC - Boys)</label>
+          <input type="number" id="welfareHostels" name="welfareHostels" />
+        </div>
+        <div class="field">
+          <label for="postOffices">Post Offices</label>
+          <input type="number" id="postOffices" name="postOffices" />
+        </div>
+        <div class="field">
+          <label for="pacs">PACS</label>
+          <input type="number" id="pacs" name="pacs" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. Banking Services -->
+    <div class="card">
+      <div class="card-title">11. Banking Services</div>
+      <div class="grid grid-4">
+        <div class="field">
+          <label for="bankNationalized">Nationalized Bank Branches</label>
+          <input type="number" id="bankNationalized" name="bankNationalized" />
+        </div>
+        <div class="field">
+          <label for="bankPrivate">Private Bank Branches</label>
+          <input type="number" id="bankPrivate" name="bankPrivate" />
+        </div>
+        <div class="field">
+          <label for="bankCooperative">Cooperative Bank Branches</label>
+          <input type="number" id="bankCooperative" name="bankCooperative" />
+        </div>
+        <div class="field">
+          <label for="bankOthers">Others (BCs / ATMs)</label>
+          <input type="number" id="bankOthers" name="bankOthers" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 12. Dairy, Roads, Religious & Water Resources -->
+    <div class="card">
+      <div class="card-title">12. Infrastructure, Religious Places & Water Resources</div>
+      <div class="grid grid-4">
+        <div class="field">
+          <label for="milkCenters">Milk Collection Centers</label>
+          <input type="number" id="milkCenters" name="milkCenters" />
+        </div>
+        <div class="field">
+          <label for="bmcu">Bulk Milling Cooling Units</label>
+          <input type="number" id="bmcu" name="bmcu" />
+        </div>
+        <div class="field">
+          <label for="prRoads">Panchayati Raj Roads (Kms.)</label>
+          <input type="number" step="0.01" id="prRoads" name="prRoads" />
+        </div>
+        <div class="field">
+          <label for="drains">No. of Drains</label>
+          <input type="number" id="drains" name="drains" />
+        </div>
+      </div>
+      <div class="grid grid-4" style="margin-top:14px;">
+        <div class="field">
+          <label for="temples">No. of Temples</label>
+          <input type="number" id="temples" name="temples" />
+        </div>
+        <div class="field">
+          <label for="mosques">No. of Mosques</label>
+          <input type="number" id="mosques" name="mosques" />
+        </div>
+        <div class="field">
+          <label for="churches">No. of Churches</label>
+          <input type="number" id="churches" name="churches" />
+        </div>
+        <div class="field">
+          <label for="religiousOthers">Others</label>
+          <input type="number" id="religiousOthers" name="religiousOthers" />
+        </div>
+      </div>
+      <div class="grid grid-2" style="margin-top:14px;">
+        <div class="field">
+          <label for="waterResources">Water Resources (Canals / Tanks / Rivers)</label>
+          <input type="text" id="waterResources" name="waterResources" placeholder="e.g., Canal, 2 Tanks" />
+        </div>
+        <div class="field">
+          <label for="lakesPonds">No. of Lakes / Ponds</label>
+          <input type="number" id="lakesPonds" name="lakesPonds" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 13. Major Development Works -->
+    <div class="card">
+      <div class="card-title">13. Major Development Works</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:60px;">S.No.</th>
+              <th>Nature and Details of Work</th>
+              <th style="width:180px;">Value (Rs.)</th>
+              <th style="width:180px;">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><input type="text" name="work1_details" placeholder="Work details" /></td>
+              <td><input type="number" step="0.01" name="work1_value" /></td>
+              <td>
+                <select name="work1_status">
+                  <option value="">-- Select --</option>
+                  <option value="Completed">Completed</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Sanctioned">Sanctioned</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><input type="text" name="work2_details" placeholder="Work details" /></td>
+              <td><input type="number" step="0.01" name="work2_value" /></td>
+              <td>
+                <select name="work2_status">
+                  <option value="">-- Select --</option>
+                  <option value="Completed">Completed</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Sanctioned">Sanctioned</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 14. Social Welfare Schemes -->
+    <div class="card">
+      <div class="card-title">14. Social Welfare Schemes</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Social Welfare Scheme</th>
+              <th>No. of Beneficiaries</th>
+              <th>Value (Rs.)</th>
+              <th>Social Welfare Scheme</th>
+              <th>No. of Beneficiaries</th>
+              <th>Value (Rs.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>NTR Bharosa Pension</strong></td>
+              <td><input type="number" name="ntrPension_ben" /></td>
+              <td><input type="number" step="0.01" name="ntrPension_val" /></td>
+              <td><strong>Talliki Vandanam</strong></td>
+              <td><input type="number" name="talliki_ben" /></td>
+              <td><input type="number" step="0.01" name="talliki_val" /></td>
+            </tr>
+            <tr>
+              <td><strong>Auto Drivers Sevalo</strong></td>
+              <td><input type="number" name="autoDrivers_ben" /></td>
+              <td><input type="number" step="0.01" name="autoDrivers_val" /></td>
+              <td><strong>Deepam</strong></td>
+              <td><input type="number" name="deepamScheme_ben" /></td>
+              <td><input type="number" step="0.01" name="deepamScheme_val" /></td>
+            </tr>
+            <tr>
+              <td><strong>Annadata Sukhibhava</strong></td>
+              <td><input type="number" name="annadataScheme_ben" /></td>
+              <td><input type="number" step="0.01" name="annadataScheme_val" /></td>
+              <td><strong>CMRF</strong></td>
+              <td><input type="number" name="cmrf_ben" /></td>
+              <td><input type="number" step="0.01" name="cmrf_val" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Submitter Verification -->
+    <div class="card">
+      <div class="card-title">15. Submitted By (Secretariat Staff Verification)</div>
+      <div class="grid">
+        <div class="field">
+          <label for="submittedBy">Officer / Staff Name *</label>
+          <input type="text" id="submittedBy" name="submittedBy" required placeholder="Enter your full name" />
+        </div>
+        <div class="field">
+          <label for="designation">Designation *</label>
+          <input type="text" id="designation" name="designation" required placeholder="e.g., Village Surveyor / Panchayat Secretary" />
+        </div>
+        <div class="field">
+          <label for="mobileNo">Mobile Number *</label>
+          <input type="tel" id="mobileNo" name="mobileNo" required pattern="[0-9]{10}" placeholder="10-digit mobile number" />
+        </div>
+      </div>
+    </div>
+
+    <div class="sticky-footer">
+      <div style="font-size:0.85rem; color:var(--muted);">
+        Peravali Mandal • Village Profile (2024-25) • Direct Google Sheets Sync
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="submit" id="submitBtn" class="btn btn-success">💾 Save to Google Spreadsheet</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Setup Modal -->
+<div class="modal-backdrop" id="setupModal">
+  <div class="modal">
+    <h2>Connect to Google Spreadsheet (One-Time Setup)</h2>
+    <p>Follow these 4 steps to save every village submission directly into your Google Sheet:</p>
+    <ol>
+      <li>Open your <strong>Google Sheet</strong> and click <strong>Extensions &rarr; Apps Script</strong>.</li>
+      <li>Delete any existing code in <code>Code.gs</code>, paste the updated script below (includes both <code>doGet</code> and <code>doPost</code>), and click <strong>Save</strong>:</li>
+    </ol>
+    <div style="display:flex; justify-content:flex-end;">
+      <button type="button" class="btn" onclick="copyAppsScript()">📋 Copy Apps Script Code</button>
+    </div>
+    <pre id="appsScriptCode">function doGet(e) {
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      status: "online",
+      message: "Peravali Mandal Village Profile (2024-25) endpoint is active."
+    }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(15000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName("Village_Profiles_2024_25");
+    if (!sheet) {
+      sheet = ss.insertSheet("Village_Profiles_2024_25");
+    }
+
+    var data = JSON.parse(e.postData.contents);
+    var headers = [
+      "Timestamp", "Name of the Village", "No. of Village Secretariats",
+      "Geographical Area Sq.KMs", "Households (2011) - Rural",
+      "Total Population", "Male", "Female", "SC", "ST", "BC", "OC",
+      "No. of Farmers", "FPOs", "FPO Existing Members",
+      "Annadata Sukhibhava Beneficiaries (No.)", "Annadata Value of Benefit (Rs.)",
+      "Lift Irrigation Projects (No.)", "No. of Tube Wells", "No. of Dug Wells",
+      "Cultivable Area Available (ha.)", "Total Area Operated 2024-25 (ha.)", "List of Major Crops",
+      "Crop 1 Name", "Crop 1 Area (ha.)", "Crop 1 Production",
+      "Crop 2 Name", "Crop 2 Area (ha.)", "Crop 2 Production",
+      "Crop 3 Name", "Crop 3 Area (ha.)", "Crop 3 Production",
+      "Crop 4 Name", "Crop 4 Area (ha.)", "Crop 4 Production",
+      "Health Centres Availability", "No. of ANMs", "No. of Asha Workers",
+      "Electricity - Agriculture", "Electricity - Domestic", "Electricity - Industrial", "Electricity - Commercial",
+      "BPL - White", "BPL - AAY", "BPL - Annapurna", "BPL - Others",
+      "LPG - Deepam", "LPG - Ujwala", "LPG - CSR", "LPG - General",
+      "Livestock - Cattle", "Livestock - Sheep & Goat", "Livestock - Poultry", "Livestock - Others",
+      "SHGs", "Village Organizations", "SHG Existing Members", "Total Existing Members", "Total PWD SHGs",
+      "Anganwadi Centers", "Welfare Hostels (BC - Boys)", "Post Offices", "PACS",
+      "Nationalized Bank Branches", "Private Bank Branches", "Cooperative Bank Branches", "Banking - Others",
+      "Milk Collection Centers", "Bulk Milling Cooling Units", "Panchayati Raj Roads (Kms.)", "No. of Drains",
+      "No. of Temples", "No. of Mosques", "No. of Churches", "Religious - Others",
+      "Water Resources", "No. of Lakes/Ponds",
+      "Work 1 Details", "Work 1 Value (Rs.)", "Work 1 Status",
+      "Work 2 Details", "Work 2 Value (Rs.)", "Work 2 Status",
+      "NTR Bharosa Pension (Ben.)", "NTR Bharosa Pension (Value)",
+      "Auto Drivers Sevalo (Ben.)", "Auto Drivers Sevalo (Value)",
+      "Annadata Sukhibhava Scheme (Ben.)", "Annadata Sukhibhava Scheme (Value)",
+      "Talliki Vandanam (Ben.)", "Talliki Vandanam (Value)",
+      "Deepam Scheme (Ben.)", "Deepam Scheme (Value)",
+      "CMRF (Ben.)", "CMRF (Value)",
+      "Submitted By", "Designation", "Mobile No."
+    ];
+
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(headers);
+      sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#d9e1f2");
+      sheet.setFrozenRows(1);
+    }
+
+    var row = [
+      new Date(), data.villageName || "", data.villageSecretariats || "",
+      data.geoArea || "", data.households2011 || "",
+      data.popTotal || "", data.popMale || "", data.popFemale || "",
+      data.popSC || "", data.popST || "", data.popBC || "", data.popOC || "",
+      data.numFarmers || "", data.fpos || "", data.fpoMembers || "",
+      data.annadataBeneficiaries || "", data.annadataValue || "",
+      data.liftIrrigation || "", data.tubeWells || "", data.dugWells || "",
+      data.cultivableArea || "", data.operatedArea || "", data.majorCropsSummary || "",
+      data.crop1_name || "", data.crop1_area || "", data.crop1_prod || "",
+      data.crop2_name || "", data.crop2_area || "", data.crop2_prod || "",
+      data.crop3_name || "", data.crop3_area || "", data.crop3_prod || "",
+      data.crop4_name || "", data.crop4_area || "", data.crop4_prod || "",
+      data.healthCentres || "", data.numANMs || "", data.numAsha || "",
+      data.elecAgri || "", data.elecDomestic || "", data.elecIndustrial || "", data.elecCommercial || "",
+      data.bplWhite || "", data.bplAAY || "", data.bplAnnapurna || "", data.bplOthers || "",
+      data.lpgDeepam || "", data.lpgUjwala || "", data.lpgCSR || "", data.lpgGeneral || "",
+      data.liveCattle || "", data.liveSheepGoat || "", data.livePoultry || "", data.liveOthers || "",
+      data.shgs || "", data.villageOrgs || "", data.shgExistingMembers || "", data.totalExistingMembers || "", data.totalPwdShgs || "",
+      data.anganwadi || "", data.welfareHostels || "", data.postOffices || "", data.pacs || "",
+      data.bankNationalized || "", data.bankPrivate || "", data.bankCooperative || "", data.bankOthers || "",
+      data.milkCenters || "", data.bmcu || "", data.prRoads || "", data.drains || "",
+      data.temples || "", data.mosques || "", data.churches || "", data.religiousOthers || "",
+      data.waterResources || "", data.lakesPonds || "",
+      data.work1_details || "", data.work1_value || "", data.work1_status || "",
+      data.work2_details || "", data.work2_value || "", data.work2_status || "",
+      data.ntrPension_ben || "", data.ntrPension_val || "",
+      data.autoDrivers_ben || "", data.autoDrivers_val || "",
+      data.annadataScheme_ben || "", data.annadataScheme_val || "",
+      data.talliki_ben || "", data.talliki_val || "",
+      data.deepamScheme_ben || "", data.deepamScheme_val || "",
+      data.cmrf_ben || "", data.cmrf_val || "",
+      data.submittedBy || "", data.designation || "", data.mobileNo || ""
+    ];
+
+    var existingData = sheet.getDataRange().getValues();
+    var updated = false;
+    for (var i = 1; i < existingData.length; i++) {
+      if (String(existingData[i][1]).trim().toLowerCase() === String(data.villageName).trim().toLowerCase()) {
+        sheet.getRange(i + 1, 1, 1, row.length).setValues([row]);
+        updated = true;
+        break;
+      }
+    }
+    if (!updated) {
+      sheet.appendRow(row);
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "success", village: data.villageName, updated: updated }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}</pre>
+    <ol start="3">
+      <li>Click <strong>Deploy &rarr; Manage deployments &rarr; Edit (pencil) &rarr; Version: New version &rarr; Deploy</strong> (set <em>Execute as</em>: <strong>Me</strong>, <em>Who has access</em>: <strong>Anyone</strong>) and copy the <strong>Web app URL</strong>.</li>
+      <li>Paste the URL below, click <strong>Save URL</strong>, and then click <strong>Download Pre-Configured index.html for GitHub</strong> to upload directly to your GitHub repository:</li>
+    </ol>
+    <div class="field" style="margin-bottom:14px;">
+      <label for="scriptUrlInput">Google Apps Script Web App URL</label>
+      <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+    </div>
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;">
+      <button type="button" class="btn btn-success" onclick="downloadConfiguredHTML()">⬇️ Download Pre-Configured index.html for GitHub</button>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn" onclick="closeSetupModal()">Close</button>
+        <button type="button" class="btn btn-primary" onclick="saveScriptUrl()">Save URL</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const DEFAULT_SCRIPT_URL = "";
+
+  const VILLAGES = [
+    { name: "Ajjaram", secretariats: 1 },
+    { name: "Annavarappadu", secretariats: 1 },
+    { name: "Kakaraparru", secretariats: 1 },
+    { name: "Kanuru", secretariats: 2 },
+    { name: "Kanuru Agraharam", secretariats: 1 },
+    { name: "Kapavaram", secretariats: 1 },
+    { name: "Khandavalli", secretariats: 3 },
+    { name: "Kothapalli Agraharam", secretariats: 1 },
+    { name: "Malleswaram", secretariats: 1 },
+    { name: "Mukkamala", secretariats: 2 },
+    { name: "Nadupalli", secretariats: 1 },
+    { name: "Peravali", secretariats: 2 },
+    { name: "Pittalavemavaram", secretariats: 1 },
+    { name: "Teeparru", secretariats: 1 },
+    { name: "Usulumarru", secretariats: 1 }
+  ];
+
+  const STORAGE_URL_KEY = "peravali_gsheet_webapp_url";
+  const STORAGE_DRAFT_KEY = "peravali_village_profile_draft_v1";
+
+  function getScriptUrl() {
+    return localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_SCRIPT_URL;
+  }
+
+  function updateConnectionUI() {
+    const url = getScriptUrl();
+    const dot = document.getElementById("connDot");
+    const text = document.getElementById("connText");
+    if (url && url.startsWith("https://script.google.com/")) {
+      dot.classList.add("connected");
+      text.innerHTML = "Connected to Google Spreadsheet • Ready to save village data";
+    } else {
+      dot.classList.remove("connected");
+      text.innerHTML = "Google Sheet Web App URL not configured yet. Click <strong>Connect Google Sheet</strong> to link your spreadsheet.";
+    }
+  }
+
+  async function testConnection() {
+    const url = getScriptUrl();
+    if (!url || !url.startsWith("https://script.google.com/")) {
+      openSetupModal();
+      showToast("Please paste your Google Apps Script Web App URL first.", true);
+      return;
+    }
+    const btn = document.getElementById("testConnBtn");
+    btn.disabled = true;
+    btn.textContent = "⏳ Testing...";
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data.status === "online") {
+        showToast("✅ Connection verified: " + data.message);
+      } else {
+        throw new Error("Unexpected response from endpoint");
+      }
+    } catch (err) {
+      showToast("⚠️ Connection check failed: Ensure doGet(e) is added and deployed as a New Version.", true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "🔌 Test Connection";
+    }
+  }
+
+  function initVillages() {
+    const sel = document.getElementById("villageName");
+    VILLAGES.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v.name;
+      opt.textContent = v.name;
+      sel.appendChild(opt);
+    });
+  }
+
+  function onVillageChange() {
+    const val = document.getElementById("villageName").value;
+    const found = VILLAGES.find(v => v.name === val);
+    if (found) {
+      document.getElementById("villageSecretariats").value = found.secretariats;
+    }
+    saveDraft();
+  }
+
+  function calcPopTotal() {
+    const m = parseInt(document.getElementById("popMale").value || "0", 10);
+    const f = parseInt(document.getElementById("popFemale").value || "0", 10);
+    if (m || f) {
+      document.getElementById("popTotal").value = m + f;
+    }
+  }
+
+  function getFormDataObject() {
+    const form = document.getElementById("villageForm");
+    const fd = new FormData(form);
+    const obj = {};
+    fd.forEach((value, key) => { obj[key] = value.trim(); });
+    return obj;
+  }
+
+  function saveDraft() {
+    const obj = getFormDataObject();
+    localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(obj));
+    const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    document.getElementById("draftStatus").textContent = "Draft saved locally at " + now;
+  }
+
+  function loadDraft() {
+    try {
+      const raw = localStorage.getItem(STORAGE_DRAFT_KEY);
+      if (!raw) return;
+      const obj = JSON.parse(raw);
+      const form = document.getElementById("villageForm");
+      Object.keys(obj).forEach(k => {
+        if (form.elements[k]) {
+          form.elements[k].value = obj[k];
+        }
+      });
+    } catch (e) {}
+  }
+
+  function resetForm() {
+    if (!confirm("Clear all entered fields in this form?")) return;
+    document.getElementById("villageForm").reset();
+    localStorage.removeItem(STORAGE_DRAFT_KEY);
+    showToast("Form cleared.");
+  }
+
+  function openSetupModal() {
+    document.getElementById("scriptUrlInput").value = getScriptUrl();
+    document.getElementById("setupModal").classList.add("open");
+  }
+
+  function closeSetupModal() {
+    document.getElementById("setupModal").classList.remove("open");
+  }
+
+  function saveScriptUrl() {
+    const val = document.getElementById("scriptUrlInput").value.trim();
+    if (!val.startsWith("https://script.google.com/")) {
+      showToast("Please enter a valid Google Apps Script Web App URL (https://script.google.com/...)", true);
+      return;
+    }
+    localStorage.setItem(STORAGE_URL_KEY, val);
+    updateConnectionUI();
+    closeSetupModal();
+    showToast("Google Sheet URL saved!");
+  }
+
+  function copyAppsScript() {
+    const code = document.getElementById("appsScriptCode").textContent;
+    navigator.clipboard.writeText(code).then(() => {
+      showToast("Apps Script code copied to clipboard!");
+    });
+  }
+
+  function downloadConfiguredHTML() {
+    const val = document.getElementById("scriptUrlInput").value.trim() || getScriptUrl();
+    if (!val.startsWith("https://script.google.com/")) {
+      showToast("Paste your Google Apps Script Web App URL first before downloading.", true);
+      return;
+    }
+    localStorage.setItem(STORAGE_URL_KEY, val);
+    updateConnectionUI();
+    let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    fullHtml = fullHtml.replace(/const DEFAULT_SCRIPT_URL = "[^"]*";/, 'const DEFAULT_SCRIPT_URL = "' + val.replace(/"/g, '\\"') + '";');
+    const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "index.html";
+    a.click();
+    showToast("Downloaded pre-configured index.html ready for GitHub!");
+  }
+
+  function showToast(msg, isError = false) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.className = "toast show" + (isError ? " error" : "");
+    setTimeout(() => { t.classList.remove("show"); }, 4500);
+  }
+
+  async function submitToGoogleSheets(e) {
+    e.preventDefault();
+    const url = getScriptUrl();
+    if (!url || !url.startsWith("https://script.google.com/")) {
+      openSetupModal();
+      showToast("Please connect your Google Sheet Web App URL first.", true);
+      return;
+    }
+
+    const btn = document.getElementById("submitBtn");
+    const payload = getFormDataObject();
+    btn.disabled = true;
+    btn.textContent = "⏳ Saving to Google Sheet...";
+
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await res.json();
+      if (result.status === "success") {
+        showToast("✅ Saved " + payload.villageName + " data directly to Google Spreadsheet!");
+      } else {
+        throw new Error(result.message || "Unknown Apps Script error");
+      }
+    } catch (err) {
+      showToast("⚠️ Could not verify response (" + err.message + "). Check your Apps Script deployment permissions.", true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "💾 Save to Google Spreadsheet";
+    }
+  }
+
+  function exportBackupCSV() {
+    const data = getFormDataObject();
+    const keys = Object.keys(data);
+    const csvRows = [
+      keys.join(","),
+      keys.map(k => '"' + String(data[k] || "").replace(/"/g, '""') + '"').join(",")
+    ];
+    const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    const vName = (data.villageName || "Village_Profile").replace(/\s+/g, "_");
+    a.download = vName + "_Profile_2024-25.csv";
+    a.click();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initVillages();
+    loadDraft();
+    updateConnectionUI();
+    document.getElementById("villageForm").addEventListener("input", saveDraft);
+  });
+</script>
+</body>
+</html>
